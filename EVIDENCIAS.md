@@ -1,5 +1,15 @@
 # Evidências da demonstração
 
+## Fotografia e resultado de exemplo
+
+A interface reproduz a saída de um teste local sobre a imagem BrazilDNIT v4
+`916335_RS_290_290RS294095_15126_RAW.jpg`, da partição de treino do Track BR.
+O modelo executado foi o baseline RDD2022. Ele retornou uma caixa
+XYXY `[349, 299, 397, 327]`, confiança 0,596021, no limiar 0,25. A imagem
+original tem 1024 × 640 pixels. O exemplo ilustra o resultado de uma imagem
+e não compõe a avaliação quantitativa. A foto foi reencodificada para a demo.
+Consulte o [crédito e a licença da imagem](NOTICE).
+
 ## Inspeção em Docker
 
 Verificação executada em 26/11/2026 no protótipo privado. A API, o Redis, o

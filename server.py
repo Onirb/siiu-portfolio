@@ -18,7 +18,10 @@ STATIC_FILES = {
     "/style.css": ("style.css", "text/css"),
     "/demo.js": ("demo.js", "text/javascript"),
     "/demo-data.json": ("demo-data.json", "application/json"),
+    "/assets/brazildnit-amostra.jpg": ("assets/brazildnit-amostra.jpg", "image/jpeg"),
+    "/assets/siiu-demonstracao.mp4": ("assets/siiu-demonstracao.mp4", "video/mp4"),
     "/EVIDENCIAS.md": ("EVIDENCIAS.md", "text/plain"),
+    "/NOTICE": ("NOTICE", "text/plain"),
     "/LICENSE": ("LICENSE", "text/plain"),
 }
 
@@ -56,10 +59,14 @@ class Inspections:
             fixture = SCENARIOS[scenario]
             payload.update(
                 status="finished",
-                result={"image_width": 640, "image_height": 340,
+                result_source="recorded_baseline" if "image" in fixture else "synthetic_fixture",
+                result={"image_width": fixture.get("image_width", 640),
+                        "image_height": fixture.get("image_height", 340),
                         "detections": fixture["detections"]},
-                audit={"plates_masked": fixture["plates"], "payload": "synthetic-fixture",
-                       "stored": False},
+                audit=({"dataset": "BrazilDNIT v4", "stored": False}
+                       if "image" in fixture else
+                       {"plates_masked": fixture["plates"], "payload": "synthetic-fixture",
+                        "stored": False}),
             )
         return 200, payload
 
@@ -72,7 +79,8 @@ class DemoHandler(BaseHTTPRequestHandler):
     def reply(self, status, content, mime="application/json"):
         data = content if isinstance(content, bytes) else json.dumps(content, ensure_ascii=False).encode()
         self.send_response(status)
-        self.send_header("Content-Type", f"{mime}; charset=utf-8")
+        self.send_header("Content-Type", mime if mime.startswith(("image/", "video/"))
+                         else f"{mime}; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()

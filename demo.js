@@ -21,8 +21,17 @@ function polygon(ctx, points, fill) {
   ctx.fill();
 }
 
-function drawRoad(id, masked, detections = []) {
-  const ctx = element("road").getContext("2d");
+function drawRoad(id, masked, detections = [], photo = null) {
+  const canvas = element("road");
+  canvas.width = photo ? photo.naturalWidth : 640;
+  canvas.height = photo ? photo.naturalHeight : 340;
+  canvas.setAttribute("aria-label", photo ? "Foto de rodovia do conjunto BrazilDNIT" : "Ilustração sintética da rodovia");
+  const ctx = canvas.getContext("2d");
+  if (photo) {
+    ctx.drawImage(photo, 0, 0);
+    drawBoxes(ctx, detections);
+    return;
+  }
   const sky = ctx.createLinearGradient(0, 0, 0, 130);
   sky.addColorStop(0, "#496c76");
   sky.addColorStop(1, "#b3beb0");
@@ -51,13 +60,21 @@ function drawRoad(id, masked, detections = []) {
       ctx.fillStyle = "#202a2a";ctx.font = "8px monospace";ctx.fillText("DEMO",400,161);
     }
   }
+  drawBoxes(ctx, detections);
+}
+
+function drawBoxes(ctx, detections) {
   for (const detection of detections) {
     const [x1,y1,x2,y2] = detection.bbox;
+    const label = `Buraco · ${(detection.confidence*100).toLocaleString("pt-BR",{maximumFractionDigits:1})}%`;
+    ctx.font = "bold 17px system-ui";
+    const labelWidth = ctx.measureText(label).width + 14;
+    const labelTop = Math.max(0,y1-26);
     ctx.strokeStyle = "#91f3d6";ctx.lineWidth = 3;
     ctx.strokeRect(x1,y1,x2-x1,y2-y1);
-    ctx.fillStyle = "#91f3d6";ctx.fillRect(x1,y1-22,132,22);
-    ctx.fillStyle = "#101719";ctx.font = "bold 13px system-ui";
-    ctx.fillText(`Buraco · ${Math.round(detection.confidence*100)}%`,x1+6,y1-6);
+    ctx.fillStyle = "#91f3d6";ctx.fillRect(x1,labelTop,labelWidth,26);
+    ctx.fillStyle = "#101719";
+    ctx.fillText(label,x1+7,labelTop+19);
   }
 }
 
@@ -75,22 +92,25 @@ function listStages(active = -1, failed = false) {
   element("stages").replaceChildren(...items);
 }
 
-function setupScenarios(scenarios) {
+function setupScenarios(scenarios, photo) {
   const select = element("scenario");
   const run = element("run");
   for (const [id, scenario] of Object.entries(scenarios)) select.add(new Option(scenario.name, id));
   function reset() {
     element("description").textContent = scenarios[select.value].description;
+    const recorded = Boolean(scenarios[select.value].image);
+    element("scene-source").textContent = recorded ? "BrazilDNIT v4 · CC BY 4.0" : "Imagem sintética";
     element("scene-state").textContent = "Entrada";
     element("status").textContent = "Pronto para simular.";
     element("payload").textContent = "Execute um cenário para consultar o resultado.";
     listStages();
-    drawRoad(select.value, false);
+    drawRoad(select.value, false, [], recorded ? photo : null);
   }
   select.addEventListener("change", reset);
   run.addEventListener("click", async () => {
     const id = select.value;
     const scenario = scenarios[id];
+    const recorded = Boolean(scenario.image);
     const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
     reset();
     run.disabled = select.disabled = true;
@@ -106,19 +126,22 @@ function setupScenarios(scenarios) {
           element("payload").textContent = JSON.stringify({ mode:"simulated", http_status:503, detail:"Anonimização indisponível", queued:false }, null, 2);
           return;
         }
-        if (i === 1) {
+        if (i === 1 && !recorded) {
           drawRoad(id, Boolean(scenario.plates));
           element("scene-state").textContent = "Versão anonimizada";
         }
       }
       listStages(stages.length);
-      drawRoad(id, Boolean(scenario.plates), scenario.detections);
-      element("scene-state").textContent = "Resultado simulado";
-      element("status").textContent = scenario.detections.length ? "Concluído · 1 detecção simulada." : "Concluído · nenhuma detecção.";
+      drawRoad(id, Boolean(scenario.plates), scenario.detections, recorded ? photo : null);
+      element("scene-state").textContent = recorded ? "Resultado registrado" : "Resultado simulado";
+      element("status").textContent = recorded ? "Concluído · 1 detecção registrada pelo baseline."
+        : scenario.detections.length ? "Concluído · 1 detecção simulada." : "Concluído · nenhuma detecção.";
       element("payload").textContent = JSON.stringify({
-        mode:"simulated", accepted_http_status:202, status:"finished",
-        result:{ image_width:640, image_height:340, detections:scenario.detections },
-        audit:{ plates_masked:scenario.plates, payload:"synthetic-fixture", stored:false }
+        mode:"simulated_flow", accepted_http_status:202, status:"finished",
+        result_source: recorded ? "recorded_baseline" : "synthetic_fixture",
+        result:{ image_width:scenario.image_width || 640, image_height:scenario.image_height || 340, detections:scenario.detections },
+        audit: recorded ? {dataset:"BrazilDNIT v4",sample:"916335_RS_290_290RS294095_15126",confidence_threshold:0.25,stored:false}
+          : {plates_masked:scenario.plates,payload:"synthetic-fixture",stored:false}
       }, null, 2);
     } finally {
       run.disabled = select.disabled = false;
@@ -200,7 +223,13 @@ fetch("demo-data.json")
     if (!response.ok) throw new Error("Não foi possível obter os dados da demonstração.");
     return response.json();
   })
-  .then((data) => { setupScenarios(data.scenarios); setupCharts(data); })
+  .then(async (data) => {
+    const photo = new Image();
+    photo.src = data.scenarios.brazildnit.image;
+    await photo.decode();
+    setupScenarios(data.scenarios, photo);
+    setupCharts(data);
+  })
   .catch(() => {
     element("status").textContent = "Abra a demonstração pelo GitHub Pages ou pelo servidor local descrito no README.";
   });

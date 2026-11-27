@@ -1,5 +1,6 @@
 {
   "scenarios": {
+    "brazildnit": {"name":"Foto real · BrazilDNIT","description":"Percorra as etapas e veja a caixa produzida pelo baseline nesta amostra de rodovia. O resultado foi registrado em uma execução local.","plates":0,"image":"assets/brazildnit-amostra.jpg","image_width":1024,"image_height":640,"detections":[{"label":"pothole","confidence":0.596021,"bbox":[349,299,397,327]}]},
     "buraco": {"name":"Buraco e placa","description":"Uma placa fictícia deve ser ocultada antes de simular a detecção de um buraco.","plates":1,"detections":[{"label":"pothole","confidence":0.86,"bbox":[264,218,397,287]}]},
     "controle": {"name":"Via sem danos","description":"O processamento termina com uma lista vazia de detecções.","plates":0,"detections":[]},
     "falha": {"name":"Falha de anonimização","description":"O detector de placas simulado falha. A solicitação é rejeitada antes da fila.","plates":0,"detections":[]}

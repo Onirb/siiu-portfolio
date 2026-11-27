@@ -44,4 +44,5 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .84rem/1.55 ui-monospace,m
 table{border-collapse:collapse;width:100%;margin:.65rem 0;font-size:.9rem}
 th,td{text-align:left;padding:.48rem .35rem;border-bottom:1px solid var(--line)}
 footer{display:flex;flex-wrap:wrap;gap:1.25rem;padding:1rem 0 3rem;color:var(--muted)}
+video{display:block;width:min(100%,960px);aspect-ratio:16/9;background:#090e10;border:1px solid var(--line);border-radius:12px;margin:.9rem 0}
 @media (max-width:700px){.demo-grid{grid-template-columns:1fr}th,td{font-size:.78rem}}

@@ -8,10 +8,13 @@ de anonimizar a imagem de entrada.
 
 [Abrir a demonstração no navegador](https://onirb.github.io/siiu-portfolio/)
 
-A interface mostra três cenários simulados. No primeiro, uma placa sintética
-é ocultada e aparece uma caixa de detecção. No segundo, a inspeção termina
-com uma lista vazia. No terceiro, a falha de anonimização rejeita a entrada
-com HTTP 503 antes da fila. Abra o painel de auditoria para conferir o JSON.
+A interface inclui uma foto real de rodovia do BrazilDNIT com a reprodução
+de uma predição registrada do baseline. Os três cenários sintéticos mostram
+anonimização e detecção, lista vazia e falha de anonimização (HTTP 503 antes
+da fila). Abra o painel de procedência para conferir o JSON. O navegador
+reproduz as etapas e os resultados previamente preparados.
+
+[Ver o vídeo guiado](https://onirb.github.io/siiu-portfolio/#video)
 
 Os gráficos usam os resultados medidos no protótipo. Selecione mAP50,
 mAP50–95, precisão ou recall para comparar o baseline com o Track BR v1.
@@ -32,7 +35,8 @@ o contrato HTTP separadamente. Ele recebe apenas o nome do cenário.
 1. Envie `POST /api/inspections` com JSON `{"scenario":"buraco"}`.
 2. Consulte por GET o caminho `status_url` da resposta HTTP 202.
 3. Confira os estados `queued`, `started` e `finished`, com detecções e auditoria simuladas.
-4. Repita com `controle` (sem caixas) ou `falha` (503 sem job).
+4. Repita com `brazildnit` (predição registrada), `controle` (sem caixas)
+   ou `falha` (503 sem job).
 
 ```sh
 python -m unittest -v
@@ -48,9 +52,9 @@ retornou uma detecção. A cobertura do desfoque em placas reais ainda precisa
 ser medida. Consulte [método, amostras e resultados](EVIDENCIAS.md).
 
 A edição de portfólio contém código demonstrativo independente, ilustrações
-geradas por Canvas e estatísticas agregadas. O stack com inferência real, os
-pesos e as imagens de treinamento permanecem no projeto de desenvolvimento
-ou em suas fontes originais.
+geradas por Canvas, uma amostra fotográfica creditada, um vídeo e estatísticas
+agregadas. O stack com inferência real, os pesos e os conjuntos completos
+permanecem no projeto de desenvolvimento ou em suas fontes originais.
 
 ## Licença
 
@@ -58,4 +62,5 @@ O código e os materiais originais desta edição estão sob
 [PolyForm Noncommercial 1.0.0](LICENSE), com o [aviso de autoria](NOTICE).
 Consulte os fins e as organizações expressamente contemplados pelo texto da
 licença. Ferramentas, modelos, datasets e publicações citados conservam seus
-próprios termos.
+próprios termos. A fotografia BrazilDNIT é uma exceção explícita e permanece
+sob CC BY 4.0, inclusive quando mostrada no vídeo.

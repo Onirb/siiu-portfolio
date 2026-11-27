@@ -11,7 +11,7 @@
 <body>
   <header class="site-header">
     <a href="#inicio" class="brand"><span aria-hidden="true">◈</span> SIIU</a>
-    <nav aria-label="Navegação principal"><a href="#simulador">Simulador</a><a href="#resultados">Resultados</a></nav>
+    <nav aria-label="Navegação principal"><a href="#simulador">Simulador</a><a href="#resultados">Resultados</a><a href="#video">Vídeo</a></nav>
   </header>
   <main id="inicio">
     <section class="masthead">
@@ -20,11 +20,11 @@
       <p>Explore como o SIIU anonimiza imagens antes de enfileirar a inspeção. Compare o desempenho dos dois modelos que avaliamos em três conjuntos.</p>
     </section>
     <section id="simulador">
-      <div class="heading"><div><p class="eyebrow">FLUXO SIMULADO</p><h2>Simulador de inspeção</h2></div></div>
+      <div class="heading"><div><p class="eyebrow">FLUXO DEMONSTRATIVO</p><h2>Simulador de inspeção</h2></div></div>
       <div class="demo-grid">
         <div class="panel scene">
-          <canvas id="road" width="640" height="340" role="img" aria-label="Ilustração sintética da rodovia no cenário escolhido"></canvas>
-          <div class="scene-caption"><span>Imagem sintética</span><strong id="scene-state"></strong></div>
+          <canvas id="road" width="640" height="340" role="img" aria-label="Visualização da rodovia"></canvas>
+          <div class="scene-caption"><span id="scene-source"></span><strong id="scene-state"></strong></div>
         </div>
         <div class="panel controls">
           <label for="scenario">Cenário</label>
@@ -35,7 +35,7 @@
           <p id="status" role="status"></p>
         </div>
       </div>
-      <details class="panel audit"><summary>Ver resposta e auditoria simuladas</summary><pre id="payload" tabindex="0">Execute um cenário para consultar o resultado.</pre></details>
+      <details class="panel audit"><summary>Ver resposta e procedência</summary><pre id="payload" tabindex="0">Execute um cenário para consultar o resultado.</pre></details>
     </section>
     <section id="resultados">
       <p class="eyebrow">MEDIÇÕES DO PROTÓTIPO</p>
@@ -56,7 +56,14 @@
         <div id="operating-chart"></div>
       </div>
     </section>
-    <footer><a href="EVIDENCIAS.md">Metodologia e fontes</a><a href="LICENSE">PolyForm Noncommercial 1.0.0</a></footer>
+    <section id="video">
+      <h2>Vídeo da demonstração</h2>
+      <video controls preload="metadata" poster="assets/brazildnit-amostra.jpg" aria-label="Vídeo com instruções na tela sobre como usar o SIIU">
+        <source src="assets/siiu-demonstracao.mp4" type="video/mp4">
+      </video>
+      <p><a href="assets/siiu-demonstracao.mp4" download>Baixar o vídeo</a></p>
+    </section>
+    <footer><a href="EVIDENCIAS.md">Metodologia e fontes</a><a href="NOTICE">Créditos da imagem</a><a href="LICENSE">Licença do código</a></footer>
   </main>
 </body>
 </html>

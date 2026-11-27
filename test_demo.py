@@ -50,6 +50,17 @@ class DemoTests(unittest.TestCase):
         self.assertEqual((status, result["queued"]), (503, False))
         self.assertEqual(self.inspections.jobs, {})
 
+    def test_replays_baseline_coordinates_on_the_real_sample(self):
+        status, job = self.request("/api/inspections", {"scenario": "brazildnit"})
+        self.assertEqual(status, 202)
+        self.now += 1
+        _, result = self.request(job["status_url"])
+        self.assertEqual((result["mode"], result["result_source"]), ("simulated", "recorded_baseline"))
+        self.assertEqual(result["result"]["detections"][0]["bbox"], [349, 299, 397, 327])
+        with urlopen(self.origin + "/assets/brazildnit-amostra.jpg", timeout=3) as image:
+            self.assertEqual(image.headers.get_content_type(), "image/jpeg")
+            self.assertEqual(image.read(2), b"\xff\xd8")
+
     def test_rejects_unknown_inputs(self):
         self.assertEqual(self.request("/api/inspections", {"scenario": []})[0], 400)
         self.assertEqual(self.request("/api/inspections", {"scenario": "buraco", "image": "x"})[0], 400)
