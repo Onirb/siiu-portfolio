@@ -1,0 +1,61 @@
+# SIIU · Inspeção rodoviária
+
+Edição de portfólio do Sistema Inteligente de Inspeção Urbana. O protótipo
+detecta buracos em imagens de vias e produz um resultado consultável depois
+de anonimizar a imagem de entrada.
+
+## Demonstração
+
+[Abrir a demonstração no navegador](https://onirb.github.io/siiu-portfolio/)
+
+A interface mostra três cenários simulados. No primeiro, uma placa sintética
+é ocultada e aparece uma caixa de detecção. No segundo, a inspeção termina
+com uma lista vazia. No terceiro, a falha de anonimização rejeita a entrada
+com HTTP 503 antes da fila. Abra o painel de auditoria para conferir o JSON.
+
+Os gráficos usam os resultados medidos no protótipo. Selecione mAP50,
+mAP50–95, precisão ou recall para comparar o baseline com o Track BR v1.
+O segundo gráfico mostra os erros por conjunto no limiar fixo de 0,25.
+
+## Rodar localmente
+
+Requer Python 3.10 ou superior. Na raiz desta edição:
+
+```sh
+python server.py
+```
+
+Abra [a demonstração local](http://127.0.0.1:8766). A interface simula o fluxo no
+navegador. O servidor disponibiliza também uma API em memória para experimentar
+o contrato HTTP separadamente. Ele recebe apenas o nome do cenário.
+
+1. Envie `POST /api/inspections` com JSON `{"scenario":"buraco"}`.
+2. Consulte por GET o caminho `status_url` da resposta HTTP 202.
+3. Confira os estados `queued`, `started` e `finished`, com detecções e auditoria simuladas.
+4. Repita com `controle` (sem caixas) ou `falha` (503 sem job).
+
+```sh
+python -m unittest -v
+```
+
+## O que foi validado no protótipo
+
+No stack de desenvolvimento, FastAPI entregou JPEGs anonimizados ao worker
+via Redis/RQ. O worker executou o YOLO em CPU, gravou o objeto no MinIO e
+disponibilizou o resultado para consulta. Quatro uploads de teste concluíram,
+incluindo as duas placas sintéticas e uma foto de rodovia em que o baseline
+retornou uma detecção. A cobertura do desfoque em placas reais ainda precisa
+ser medida. Consulte [método, amostras e resultados](EVIDENCIAS.md).
+
+A edição de portfólio contém código demonstrativo independente, ilustrações
+geradas por Canvas e estatísticas agregadas. O stack com inferência real, os
+pesos e as imagens de treinamento permanecem no projeto de desenvolvimento
+ou em suas fontes originais.
+
+## Licença
+
+O código e os materiais originais desta edição estão sob
+[PolyForm Noncommercial 1.0.0](LICENSE), com o [aviso de autoria](NOTICE).
+Consulte os fins e as organizações expressamente contemplados pelo texto da
+licença. Ferramentas, modelos, datasets e publicações citados conservam seus
+próprios termos.

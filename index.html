@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração do fluxo de inspeção rodoviária e resultados experimentais do SIIU.">
+  <title>SIIU · Inspeção rodoviária</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#inicio" class="brand"><span aria-hidden="true">◈</span> SIIU</a>
+    <nav aria-label="Navegação principal"><a href="#simulador">Simulador</a><a href="#resultados">Resultados</a></nav>
+  </header>
+  <main id="inicio">
+    <section class="masthead">
+      <p class="eyebrow">SISTEMA INTELIGENTE DE INSPEÇÃO URBANA</p>
+      <h1>Da foto à inspeção.</h1>
+      <p>Explore como o SIIU anonimiza imagens antes de enfileirar a inspeção. Compare o desempenho dos dois modelos que avaliamos em três conjuntos.</p>
+    </section>
+    <section id="simulador">
+      <div class="heading"><div><p class="eyebrow">FLUXO SIMULADO</p><h2>Simulador de inspeção</h2></div></div>
+      <div class="demo-grid">
+        <div class="panel scene">
+          <canvas id="road" width="640" height="340" role="img" aria-label="Ilustração sintética da rodovia no cenário escolhido"></canvas>
+          <div class="scene-caption"><span>Imagem sintética</span><strong id="scene-state"></strong></div>
+        </div>
+        <div class="panel controls">
+          <label for="scenario">Cenário</label>
+          <select id="scenario"></select>
+          <p id="description"></p>
+          <button id="run" class="primary" disabled>Executar inspeção</button>
+          <ol id="stages" aria-label="Etapas da inspeção"></ol>
+          <p id="status" role="status"></p>
+        </div>
+      </div>
+      <details class="panel audit"><summary>Ver resposta e auditoria simuladas</summary><pre id="payload" tabindex="0">Execute um cenário para consultar o resultado.</pre></details>
+    </section>
+    <section id="resultados">
+      <p class="eyebrow">MEDIÇÕES DO PROTÓTIPO</p>
+      <h2>Onde a adaptação ajudou</h2>
+      <p>No BrazilDNIT, o mAP50 aumentou de 0,310 para 0,451. O desempenho caiu no RDD2022 e no RTK, por isso o Track BR v1 ficou como modelo experimental.</p>
+      <div class="panel charts">
+        <div class="chart-top">
+          <div id="metric-switch" class="switch" role="group" aria-label="Métrica"></div>
+          <div class="legend"><span class="dot base"></span> Baseline <span class="dot track"></span> Track BR v1</div>
+        </div>
+        <p id="metric-note"></p>
+        <div id="chart"></div>
+        <details><summary>Ver valores e diferenças</summary><table><thead><tr><th>Conjunto</th><th>Baseline</th><th>Track BR</th><th>Δ</th></tr></thead><tbody id="metric-table"></tbody></table></details>
+      </div>
+      <div class="panel charts operating">
+        <div class="chart-top"><h3>Erros no limiar 0,25</h3><select id="operating-source" aria-label="Conjunto para comparação de erros"></select></div>
+        <p>Contagens de caixas comparadas com as anotações de referência.</p>
+        <div id="operating-chart"></div>
+      </div>
+    </section>
+    <footer><a href="EVIDENCIAS.md">Metodologia e fontes</a><a href="LICENSE">PolyForm Noncommercial 1.0.0</a></footer>
+  </main>
+</body>
+</html>
