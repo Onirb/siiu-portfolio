@@ -21,6 +21,7 @@
     </section>
     <section id="simulador">
       <div class="heading"><div><p class="eyebrow">FLUXO DEMONSTRATIVO</p><h2>Simulador de inspeção</h2></div></div>
+      <p id="availability" role="status" hidden>A foto do BrazilDNIT está indisponível. Os exemplos sintéticos continuam disponíveis.</p>
       <div class="demo-grid">
         <div class="panel scene">
           <canvas id="road" width="640" height="340" role="img" aria-label="Visualização da rodovia"></canvas>
@@ -62,6 +63,15 @@
         <source src="assets/siiu-demonstracao.mp4" type="video/mp4">
       </video>
       <p><a href="assets/siiu-demonstracao.mp4" download>Baixar o vídeo</a></p>
+      <details class="panel audit">
+        <summary>Roteiro em texto</summary>
+        <ol>
+          <li>Selecione <strong>Foto real · BrazilDNIT</strong> e clique em <strong>Executar inspeção</strong>.</li>
+          <li>Acompanhe as etapas e confira a caixa registrada pelo baseline, com 59,6% de confiança e limiar de 0,25.</li>
+          <li>Abra <strong>Ver resposta e procedência</strong> para consultar as coordenadas e a fonte da foto.</li>
+          <li>Em <strong>Resultados</strong>, alterne entre mAP50, mAP50–95, precisão e recall para comparar os modelos.</li>
+        </ol>
+      </details>
     </section>
     <footer><a href="EVIDENCIAS.md">Metodologia e fontes</a><a href="NOTICE">Créditos da imagem</a><a href="LICENSE">Licença do código</a></footer>
   </main>

@@ -7,6 +7,8 @@ de anonimizar a imagem de entrada.
 ## Demonstração
 
 [Abrir a demonstração no navegador](https://onirb.github.io/siiu-portfolio/)
+· [Assistir ao vídeo de 35 segundos](https://onirb.github.io/siiu-portfolio/#video)
+· [Baixar o MP4](https://onirb.github.io/siiu-portfolio/assets/siiu-demonstracao.mp4)
 
 A interface inclui uma foto real de rodovia do BrazilDNIT com a reprodução
 de uma predição registrada do baseline. Os três cenários sintéticos mostram
@@ -14,11 +16,11 @@ anonimização e detecção, lista vazia e falha de anonimização (HTTP 503 ant
 da fila). Abra o painel de procedência para conferir o JSON. O navegador
 reproduz as etapas e os resultados previamente preparados.
 
-[Ver o vídeo guiado](https://onirb.github.io/siiu-portfolio/#video)
-
 Os gráficos usam os resultados medidos no protótipo. Selecione mAP50,
 mAP50–95, precisão ou recall para comparar o baseline com o Track BR v1.
 O segundo gráfico mostra os erros por conjunto no limiar fixo de 0,25.
+No BrazilDNIT, o mAP50 passou de 0,310 para 0,451. No RDD2022 e no RTK, o
+Track BR v1 perdeu desempenho. Consulte as [evidências e fontes](EVIDENCIAS.md).
 
 ## Rodar localmente
 
@@ -32,11 +34,16 @@ Abra [a demonstração local](http://127.0.0.1:8766). A interface simula o fluxo
 navegador. O servidor disponibiliza também uma API em memória para experimentar
 o contrato HTTP separadamente. Ele recebe apenas o nome do cenário.
 
-1. Envie `POST /api/inspections` com JSON `{"scenario":"buraco"}`.
-2. Consulte por GET o caminho `status_url` da resposta HTTP 202.
-3. Confira os estados `queued`, `started` e `finished`, com detecções e auditoria simuladas.
-4. Repita com `brazildnit` (predição registrada), `controle` (sem caixas)
-   ou `falha` (503 sem job).
+Em outra janela do PowerShell, execute o exemplo com a predição registrada:
+
+```powershell
+$job = Invoke-RestMethod http://127.0.0.1:8766/api/inspections -Method Post `
+  -ContentType 'application/json' -Body '{"scenario":"brazildnit"}'
+Invoke-RestMethod ("http://127.0.0.1:8766" + $job.status_url) | ConvertTo-Json -Depth 8
+```
+
+Repita a consulta até `finished`. Os valores `buraco`, `controle` e
+`falha` exercitam os cenários sintéticos.
 
 ```sh
 python -m unittest -v

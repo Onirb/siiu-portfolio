@@ -224,11 +224,18 @@ fetch("demo-data.json")
     return response.json();
   })
   .then(async (data) => {
+    setupCharts(data);
     const photo = new Image();
     photo.src = data.scenarios.brazildnit.image;
-    await photo.decode();
+    try {
+      await photo.decode();
+    } catch {
+      delete data.scenarios.brazildnit;
+      element("availability").hidden = false;
+      setupScenarios(data.scenarios, null);
+      return;
+    }
     setupScenarios(data.scenarios, photo);
-    setupCharts(data);
   })
   .catch(() => {
     element("status").textContent = "Abra a demonstração pelo GitHub Pages ou pelo servidor local descrito no README.";

@@ -73,6 +73,13 @@ class DemoTests(unittest.TestCase):
         self.assertEqual([entry["track"][0] for entry in data["metrics"]], [0.092, 0.451, 0.013])
         self.assertEqual(data["operating"][1]["track"], [0, 4, 28, 0])
 
+    def test_walkthrough_and_credit_are_served(self):
+        with urlopen(self.origin + "/assets/siiu-demonstracao.mp4", timeout=3) as video:
+            self.assertEqual(video.headers.get_content_type(), "video/mp4")
+            self.assertEqual(video.read(8)[4:], b"ftyp")
+        with urlopen(self.origin + "/NOTICE", timeout=3) as notice:
+            self.assertIn("10.17632/t576ydh9v8.4", notice.read().decode())
+
 
 if __name__ == "__main__":
     unittest.main()
