@@ -22,6 +22,12 @@ O segundo gráfico mostra os erros por conjunto no limiar fixo de 0,25.
 No BrazilDNIT, o mAP50 passou de 0,310 para 0,451. No RDD2022 e no RTK, o
 Track BR v1 perdeu desempenho. Consulte as [evidências e fontes](EVIDENCIAS.md).
 
+## Prévia animada da inspeção
+
+![Prévia animada da inspeção](assets/siiu-inspecao-demo.gif)
+
+Trecho do vídeo de demonstração. A caixa na imagem reproduz uma detecção previamente registrada. A fotografia BrazilDNIT é de Passos et al. (2020), fornecida pelo DNIT sob CC BY 4.0, com sobreposição de caixa e texto. Consulte o [aviso de autoria](NOTICE).
+
 ## Rodar localmente
 
 Requer Python 3.10 ou superior. Na raiz desta edição:
